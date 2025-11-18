@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/estilos.css">
+    <title>Problema 4</title>
+</head>
+<body>
+<div id="contenedor">
+
+    <div id="header">
+        <h1>Taller</h1>
+        <p>Problema 4: Estado del clima</p>
+    </div>
+
+    <nav id="barra">
+        <a href="index.html">Inicio</a>
+        <a href="1.CostoParque.html">Problema 1</a>
+        <a href="2.Empresa.html">Problema 2</a>
+        <a href="3.Cordenadas.html">Problema 3</a>
+        <a href="4.Clima.html" class="activo">Problema 4</a>
+    </nav>
+
+    <div id="body">
+        <h2>Estado del clima</h2>
+        <label>Temperatura (°C):</label>
+        <input type="number" id="temp">
+        <label>Humedad (%):</label>
+        <input type="number" id="hum">
+        <button onclick="evaluarClima()">Evaluar</button>
+        <p id="clima"></p>
+    </div>
+</div>
+
+<script>
+function evaluarClima() {
+    const t = parseFloat(document.getElementById("temp").value);
+    const h = parseFloat(document.getElementById("hum").value);
+    let mensaje = "";
+
+    if (t < 10) mensaje = "Clima frío";
+    else if (t >= 10 && t <= 25 && h < 60) mensaje = "Clima templado y seco";
+    else if (t >= 10 && t <= 25 && h >= 60) mensaje = "Clima templado y húmedo";
+    else if (t >= 26 && t <= 35) mensaje = "Clima cálido";
+    else if (t > 35) mensaje = "Clima caluroso extremo, mantente hidratado";
+    else mensaje = "Valores fuera de rango, verifica los datos";
+
+    document.getElementById("clima").textContent = mensaje;
+}
+</script>
+
+</body>
+</html>
+
